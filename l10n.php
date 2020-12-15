@@ -191,11 +191,17 @@ function do_component( $component, $lang="en_GB" ) {
 		$res = false;
 	}
 	if ( $res ) {
+		oik_require( 'pot2po.php', 'oik-i18n');
+		pot_to_po( $component, 'bb_BB' );
+		pot_to_po( $component, 'en_GB' );
+
+		/*
 		$res=do_bb_BB( $component, $component_type );
 
 		$res=do_msgfmt( $component );
 		$res=do_copytocomponent( $component, 'bb_BB', $component_path );
 		$res=do_otherlangs( $component, $lang, $component_path );
+		*/
 	}
 }
 
@@ -325,7 +331,7 @@ function do_bb_BB( $component, $component_type ) {
   oik_require( "bb_BB.php", "oik-i18n" );
   //php c:\apache\htdocs\wordpress\wp-content\plugins\play\bb_BB.php oik > oik-bb_BB.po
   bb_BB( $component, $component_type );
-  return( true ); 
+  return( true );
 }
 
 /**

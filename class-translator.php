@@ -13,8 +13,6 @@
  * @package oik-i18n
  * @copyright (C) Copyright Bobbing Wide 2020
  */
-
-
 class Translator {
 
 	protected $locale = null;
@@ -24,6 +22,8 @@ class Translator {
 	protected $variants = null;
 
 	protected $narrator = null;
+
+	protected $cloud_translation = null;
 
 	function __construct() {
 		$this->narrator = Narrator::instance();
@@ -37,7 +37,6 @@ class Translator {
 		$this->component=$component;
 	}
 
-
 	/**
 	 * Attempts to translate the string.
 	 *
@@ -46,18 +45,19 @@ class Translator {
 	 * @param string $string the string to be translated.
 	 * @param string $msgctxt context
 	 * @param string $translators_note
+	 * @param bool $cloud_translate
 	 * @return string a possibly translated string
 	 */
-	function translate_string( $string, $msgctxt, $translators_note ) {
-		$translated = $string;
+	function translate_string( $string, $msgctxt, $translators_note, $cloud_translate=false ) {
+		$translated=$string;
 		$this->narrator->narrate( 'In', $string );
-		$text = str_replace( '\"', '"', $string );
+		$text=str_replace( '\"', '"', $string );
 
-		$la_CY_text = __( $text, $this->component );
+		$la_CY_text=__( $text, $this->component );
 		// Post Plugin Translate
 		$this->narrator->narrate( 'PPT', $la_CY_text );
 		if ( $la_CY_text == $text ) {
-			$la_CY_text = __( $text, $this->locale );
+			$la_CY_text=__( $text, $this->locale );
 			$this->narrator->narrate( 'Locale', $la_CY_text );
 			// What's the purpose of translating to the oik locale?
 			// $la_CY_oik_text = __( $text, "oik" );
@@ -65,13 +65,19 @@ class Translator {
 		}
 		//$la_CY_text = la_CY_check_utf8( $la_CY_text, $text );
 
-		$la_CY_text = $this->variants( $text, $msgctxt );
+		$la_CY_text=$this->variants( $text, $msgctxt );
 		$this->narrator->narrate( "variant $msgctxt", $la_CY_text );
 
-
-		if ( ( $la_CY_text !== $text && $this->locale !== 'en_GB' ) || $translators_note ) {
-			$la_CY_text = la_CY_request_translation( $text, $plugin, $locale, $msgctxt, $translators_note );
+		if ( $cloud_translate ) {
+			if ( ( $la_CY_text !== $text ) || $translators_note ) {
+				$this->narrator->narrate( 'Text', $text );
+				$this->narrator->narrate( 'Note', $translators_note );
+				echo $text . '!' . PHP_EOL;
+				echo $la_CY_text . '!' . PHP_EOL;
+				$la_CY_text=$this->request_translation( $text, $this->locale, $msgctxt, $translators_note );
+			}
 		}
+
 		$la_CY_text = str_replace( '"', '\"', $la_CY_text );
 		$this->narrator->narrate( 'Out', $la_CY_text );
 
@@ -81,16 +87,15 @@ class Translator {
 	}
 
 	function variants( $text, $msgctxt ) {
-		$original_OK = $this->variants->check_original_language( $text, $msgctxt );
-		if ( $original_OK ) {
-			$text = $this->variants->map( $text, $msgctxt );
+		if ( $this->variants ) {
+			$original_OK=$this->variants->check_original_language( $text, $msgctxt );
+			if ( $original_OK ) {
+				$text=$this->variants->map( $text, $msgctxt );
+			}
+			$this->narrator->narrate( 'Variant', $text );
 		}
-		$this->narrator->narrate( 'Variant', $text );
 		return $text;
 	}
-
-
-	
 
 	/**
 	* Loads the locale .mo files into one big translate table
@@ -146,5 +151,18 @@ class Translator {
      *
      */
 	function load_variants() {
+	}
+
+	/**
+	 * Performs Google Cloud Translation.
+	 *
+	 */
+	function request_translation( $text, $locale, $msgctxt, $translators_note ) {
+		if ( null === $this->cloud_translation ) {
+			require_once 'class-cloud-translation.php';
+			$this->cloud_translation = new Cloud_Translation();
+		}
+		$text = $this->cloud_translation->translate( $text, $locale, $msgctxt, $translators_note);
+		return $text;
 	}
 }

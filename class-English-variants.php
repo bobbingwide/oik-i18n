@@ -125,7 +125,7 @@ class English_variants {
 			$file = array();
 		}
 		foreach ( $file as $line ) {
-			$values = str_getcsv( $line );
+			$values = str_getcsv( $line, ',', '"', '' );
 			$source = $values[0];
 			$target = $values[1];
 			$context = bw_array_get( $values, 2, null );
@@ -159,7 +159,7 @@ class English_variants {
 	 * Loads a variant
 	 */
 	function get_variant( $line ) {
-		$variant = str_getcsv( $line );
+		$variant = str_getcsv( $line, ',', '"', '' );
 		return $variant;
 	}
 	

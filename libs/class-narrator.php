@@ -43,11 +43,13 @@ class Narrator {
     function narrate( $label, $value ) {
         $narration = $this->nesting();
         $narration .= $label;
-        $narration .= ": ";
-        if ( is_array( $value ) ) {
-        	$narration .= implode( ',', $value );
-        } else {
-	        $narration.=$value;
+        if ( $value ) {
+	        $narration.=": ";
+	        if ( is_array( $value ) ) {
+		        $narration.=implode( ',', $value );
+	        } else {
+		        $narration.=$value;
+	        }
         }
         $narration .=  PHP_EOL;
         echo $narration;

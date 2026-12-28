@@ -53,11 +53,11 @@ class Translator {
 		$this->narrator->narrate( 'In', $string );
 		$text=str_replace( '\"', '"', $string );
 
-		$la_CY_text=__( $text, $this->component );
+		$la_CY_text= $this->__( $text, $this->component );
 		// Post Plugin Translate
 		$this->narrator->narrate( 'PPT', $la_CY_text );
 		if ( $la_CY_text == $text ) {
-			$la_CY_text=__( $text, $this->locale );
+			$la_CY_text=$this->__( $text, $this->locale );
 			$this->narrator->narrate( 'Locale', $la_CY_text );
 			// What's the purpose of translating to the oik locale?
 			// $la_CY_oik_text = __( $text, "oik" );
@@ -165,4 +165,49 @@ class Translator {
 		$text = $this->cloud_translation->translate( $text, $locale, $msgctxt, $translators_note);
 		return $text;
 	}
+
+	function __( $text, $domain ) {
+		$translations=get_translations_for_domain( $domain );
+		//print_r( $translations );
+
+		$translation=$translations->translate( $text );
+
+		if ( isset( $translations->entries[ $text ] ) ) {
+			$translation_entry=$translations->entries[ $text ];
+			//print_r( $translation_entry );
+			$translation = $translation_entry->translations[0];
+			//gob();
+		} else {
+			$translation = null;
+		}
+
+		return $translation;
+	}
 }
+
+/*
+
+Translation_Entry Object
+(
+	[is_plural] =>
+    [context] =>
+    [singular] => 404.html
+[plural] =>
+    [translations] => Array
+(
+	[0] => 404.html
+        )
+
+    [translator_comments] =>
+    [extracted_comments] =>
+    [references] => Array
+(
+)
+
+[flags] => Array
+(
+)
+
+)
+
+*/

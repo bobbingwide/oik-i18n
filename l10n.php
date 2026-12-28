@@ -1,7 +1,7 @@
 <?php
 /**
  * @package oik-i18n
- * @copyright (C) Copyright Bobbing Wide 2013-2020
+ * @copyright (C) Copyright Bobbing Wide 2013-2021
  *
  * Syntax: oikwp l10n.php component langs
  *
@@ -251,9 +251,14 @@ function l10n_locate_component( $component ) {
 function maybe_do_makeoik( $plugin, $component_path ) {
 	$node_modules = oik_path( 'node_modules', $plugin );
 	$src = oik_path( 'src', $plugin );
+	$blocks = oik_path( 'blocks', $plugin );
 	if ( file_exists( $node_modules ) && file_exists( $src ) ) {
 		echo "Not running makeoik - use npm run makepot";
 		echo "I assume you've already done that!";
+		echo PHP_EOL;
+		copytoworking( $plugin, $component_path );
+	} elseif ( file_exists( $blocks ) ) {
+		echo "Not running makeoik - use wp i18n make-pot . languages/$plugin.pot ";
 		echo PHP_EOL;
 		copytoworking( $plugin, $component_path );
 	} else {
@@ -378,9 +383,10 @@ function do_msgfmt( $component, $locale="bb_BB" ) {
  * Note: This copies the .pot file for each locale. But that's not a problem yet. 
  *  
  * @param string $plugin - the slug of the plugin
- * @param string $locale - the target locale
+ * @param string $locale - the target locale  ( used to default to 'bb_BB' )
+ * @param string $component_path - The target directory.
  */
-function do_copytocomponent( $plugin, $locale="bb_BB", $component_path ) {
+function do_copytocomponent( $plugin, $locale, $component_path ) {
   $source_dir = getcwd();
   $target_dir = $component_path;
   oik_require( "admin/oik-relocate.inc" );

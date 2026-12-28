@@ -17,7 +17,7 @@ class Translator_bb_BB extends Translator {
 		// No need to do this for bb_BB since every string can be automatically translated.
 	}
 
-	function translate_string( $string ) {
+	function translate_string( $string, $msgctxt, $translators_note, $cloud_translate=false ) {
 		$translated = $this->do_bbboing( $string );
 		$this->narrator->narrate( 'bb_BB', $translated ) ;
 		return $translated;

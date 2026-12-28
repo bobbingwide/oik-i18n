@@ -214,6 +214,8 @@ class MakePOT {
 		),
 	);
 
+	private $extractor;
+
 	function __construct($deprecated = true) {
     $this->rules = add_oik_rules( $this->rules );
 		$this->extractor = new StringExtractor( $this->rules );

@@ -12,8 +12,8 @@ require_once dirname(__FILE__) . '/translations.php';
 if ( ! defined( 'PO_MAX_LINE_LEN' ) ) {
 	define('PO_MAX_LINE_LEN', 79);
 }
-
-ini_set('auto_detect_line_endings', 1);
+// Deprecated in PHP 8.1
+//ini_set('auto_detect_line_endings', 1);
 
 /**
  * Routines for working with PO files
@@ -52,7 +52,8 @@ class PO extends Gettext_Translations {
 		echo "Exporting: ";
 		echo count( $this->entries );
 		echo PHP_EOL;
-		return implode("\n\n", array_map(array('PO', 'export_entry'), $this->entries));
+		$callback = ['PO', 'export_entry'];
+		return implode("\n\n", array_map( $callback, $this->entries));
 	}
 
 	/**
@@ -129,7 +130,7 @@ class PO extends Gettext_Translations {
 
 		$string = str_replace(array_keys($replaces), array_values($replaces), $string);
 
-		$po = $quote.implode("${slash}n$quote$newline$quote", explode($newline, $string)).$quote;
+		$po = $quote.implode("{$slash}n$quote$newline$quote", explode($newline, $string)).$quote;
 		// add empty string on first line for readbility
 		if (false !== strpos($string, $newline) &&
 				(substr_count($string, $newline) > 1 || !($newline === substr($string, -strlen($newline))))) {
@@ -222,7 +223,7 @@ class PO extends Gettext_Translations {
 	 * @return false|string PO-style formatted string for the entry or
 	 * 	false if the entry is empty
 	 */
-	public static function export_entry(&$entry) {
+	public static function export_entry( $entry) {
 		if ( null === $entry->singular || '' === $entry->singular ) return false;
 		$po = array();
 		if (!empty($entry->translator_comments)) $po[] = PO::comment_block($entry->translator_comments);

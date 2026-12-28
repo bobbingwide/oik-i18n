@@ -29,7 +29,7 @@ if ( PHP_SAPI !== "cli" ) {
 }
 
 require_once 'class-potter.php';
-require_once 'class-narrator.php';
+require_once 'libs/class-narrator.php';
 require_once 'class-pot-to-po.php';
 require_once 'class-translator.php';
 

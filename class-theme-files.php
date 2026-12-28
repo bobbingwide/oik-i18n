@@ -77,8 +77,8 @@ class Theme_Files {
 	function list_all_templates_and_parts( $theme ) {
 		$this->theme = $theme;
 		$theme_dir     = $this->get_theme_dir( $theme );
-		$template_files=glob( $theme_dir . '/block-templates/*.html' );
-		$template_parts=glob( $theme_dir . '/block-template-parts/*.html' );
+		$template_files=glob( $theme_dir . '/templates/*.html' );
+		$template_parts=glob( $theme_dir . '/parts/*.html' );
 		//print_r( $template_files );
 		//print_r( $template_parts );
 		$files=array_merge( $template_files, $template_parts );

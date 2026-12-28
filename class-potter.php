@@ -3,7 +3,7 @@
 /**
  * Class Potter
  * @package oik-i18n
- * @copyright (C) Bobbing Wide 2020
+ * @copyright (C) Bobbing Wide 2020-2022
  */
 
 class Potter {
@@ -42,13 +42,14 @@ class Potter {
 	 * Writes the string.
 	 *
 	 * Double quotes have to be escaped but not single.
-	 * What about new lines in the middle of the content?
+	 * What about new lines in the middle of the content? - try replacing them with \n !
 	 *
 	 * @param $string
 	 * @return string
 	 */
 	function write_string( $string ) {
 		$string = str_replace( '"', '\"', $string );
+		$string = str_replace( "\n", '\n', $string );
 		$output = 'msgid "' . $string . '"';
 		$output .= PHP_EOL;
 		$output .= 'msgstr ""';
@@ -62,11 +63,9 @@ class Potter {
 		return $output;
 	}
 
-
-
 	function write_header() {
 		$output = [];
-		$output[] = '# Copyright (C) 2020';
+		$output[] = '# Copyright (C) 2022';
 		$output[] = '# This file is distributed under the same licence as WordPress';
 		$output[] = $this->write_string('');
 		$output[] = "\"Project-Id-Version: {$this->project}\\n\"";
@@ -84,28 +83,3 @@ class Potter {
 		return $output;
 	}
 }
-
-/*
-# Copyright (C) 2020 oik
-# This file is distributed under the same license as the oik package.
-msgid ""
-msgstr ""
-"Project-Id-Version: oik 4.1.0\n"
-"Report-Msgid-Bugs-To: http://wordpress.org/tag/oik\n"
-"POT-Creation-Date: 2020-09-04 13:46:15+00:00\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"PO-Revision-Date: 2020-MO-DA HO:MI+ZONE\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-
-#: admin/class-bw-list-table.php:153
-msgid "List View"
-msgstr ""
-
-#: admin/class-bw-list-table.php:154
-msgid "Excerpt View"
-msgstr ""
-
-*/

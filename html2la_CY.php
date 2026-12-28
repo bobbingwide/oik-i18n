@@ -33,7 +33,7 @@ require_once 'class-dom-string-updater.php';
 require_once 'class-theme-files.php';
 require_once 'class-theme-files-updater.php';
 require_once 'class-blocks-reformer.php';
-require_once 'class-narrator.php';
+require_once 'libs/class-narrator.php';
 
 $theme = oik_batch_query_value_from_argv( 1, 'fizzie' );
 $locale = oik_batch_query_value_from_argv( 2, 'bb_BB' );

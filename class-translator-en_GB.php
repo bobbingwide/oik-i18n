@@ -19,7 +19,7 @@ class Translator_en_GB extends Translator {
 	 * @param string $translators_note
 	 * @return string
 	 */
-	function translate_string( $string, $msgctxt, $translators_note ) {
+	function translate_string( $string, $msgctxt, $translators_note, $cloud_translate=false ) {
 		$translated = parent::translate_string( $string, $msgctxt, $translators_note, false );
 		$this->narrator->narrate( 'en_GB', $translated );
 		return $translated;
@@ -33,5 +33,5 @@ class Translator_en_GB extends Translator {
 		oik_require( 'class-English-variants.php', 'oik-i18n');
 		$this->variants = new English_variants( $this->locale );
 	}
-	
+
 }

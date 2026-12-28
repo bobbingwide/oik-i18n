@@ -36,6 +36,8 @@ class Pot_To_Po {
 	protected $translators_note;
 
 	private $po_filename = null; // The content of the locale .po file
+	private $plural = false;
+	private $last_blank = 0;
 
 	function __construct() {
 		$this->narrator = Narrator::instance();
@@ -145,7 +147,9 @@ class Pot_To_Po {
 			$line = trim( $line );
 			$type = $this->determine_line_type( $line );
 			$translatable_text = $this->get_translatable_text( $type, $line );
-			$total_translatable += strlen( $translatable_text );
+			if ( $translatable_text ) {
+				$total_translatable+=strlen( $translatable_text );
+			}
 
 		}
 		$this->narrator->narrate( 'Translatable (bytes)', $total_translatable );
@@ -281,12 +285,12 @@ class Pot_To_Po {
 					break;
 
 				case '':
-					$this->output_plural_translation( $line );
+					$this->output_plural_translation( $line, $count );
 					break;
 
 				case '#.':
 					if ( $this->last_blank++ == $count ) {
-						$this->output_plural_translation( $line );
+						$this->output_plural_translation( $line, $count );
 					}
 					$this->translators_note = $line;
 					break;
@@ -303,7 +307,7 @@ class Pot_To_Po {
 
 	}
 
-	function output_plural_translation( $line ) {
+	function output_plural_translation( $line, $count ) {
 		if ( !$this->first ) {
 			if ( $this->plural ) {
 				$repl = $this->translate_string( $this->repl );

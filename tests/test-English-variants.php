@@ -1,8 +1,8 @@
-<?php // (C) Copyright Bobbing Wide 2017
+<?php // (C) Copyright Bobbing Wide 2017-2021
 
 class tests_English_variants extends BW_UnitTestCase {
 
-	function setUp() {
+	function setUp(): void {
 		//oik_require_lib( "oik-autoload" );
 		//oik_autoload();
 		//oik_require_class( "English_variants" );

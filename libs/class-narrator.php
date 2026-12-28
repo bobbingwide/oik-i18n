@@ -38,13 +38,17 @@ class Narrator {
      * May end up using echo if it's available.
      *
      * @param $label
-     * @param $value
+     * @param string|array $value
      */
     function narrate( $label, $value ) {
         $narration = $this->nesting();
         $narration .= $label;
         $narration .= ": ";
-        $narration .= $value;
+        if ( is_array( $value ) ) {
+        	$narration .= implode( ',', $value );
+        } else {
+	        $narration.=$value;
+        }
         $narration .=  PHP_EOL;
         echo $narration;
     }
@@ -59,6 +63,18 @@ class Narrator {
 
     function denest() {
         $this->nested--;
+    }
+
+	/**
+	 * Narrates in batch only.
+	 *
+	 * @param $label
+	 * @param $value
+	 */
+    function narrate_batch( $label, $value ) {
+    	if ( 'cli' === PHP_SAPI ) {
+    		$this->narrate( $label, $value );
+	    }
     }
 
 

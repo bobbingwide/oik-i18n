@@ -8,6 +8,8 @@
 class DOM_string_updater extends DOM_Stringer {
 
 	private $locale;
+	private $leftness = null;
+	private $rightness = null;
 
 	function __construct() {
 		parent::__construct();

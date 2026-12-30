@@ -195,7 +195,7 @@ function oiki18n_load_textdomain_mofile( $mofile, $domain ) {
  * 
 	$plugin_override = apply_filters( 'override_load_textdomain', false, $domain, $mofile );
  */
-function oiki18n_override_load_textdomain( $override=false, $domain, $mofile  ) {
+function oiki18n_override_load_textdomain( $override, $domain, $mofile  ) {
   //global $l10n;
   //bw_trace2( $l10n, "localization" );
   return( $override );

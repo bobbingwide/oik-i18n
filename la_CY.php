@@ -21,7 +21,7 @@
  * @param string $plugin
  *  
  */ 
-function la_CY( $plugin, $lang=null, $component_path ) {
+function la_CY( $plugin, $lang, $component_path ) {
 	static $c = 0;
 	echo "Updating .po for: " . $plugin . PHP_EOL;
 	echo "Language: ".  $lang . PHP_EOL;
@@ -317,12 +317,12 @@ function la_CY_translate_string( $text, $plugin, $locale, $msgctxt, $translators
  * So we'll have to try again I suppose
  */
 function la_CY_check_utf8( $utf8, $text ) {
-	$decoded = utf8_decode( $utf8 );
+	$decoded = mb_convert_encoding( $utf8, 'ISO-8859-1', 'UTF-8' );
 	$cp850 = iconv( "UTF-8", "850", $utf8 );
 	if ( strlen( $decoded ) == strlen( $utf8 ) ) {
 		$encoded = $utf8;
 	} else {
-		$encoded = utf8_encode( $decoded );
+		$encoded = mb_convert_encoding( $decoded, 'UTF-8', 'ISO-8859-1' );
 		if ( $utf8 != $encoded ) {
 			$encoded = $text;
 		} 

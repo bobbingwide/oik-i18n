@@ -55,6 +55,21 @@ class DOM_Stringer  {
     private $nested = 0;
 
 	/**
+	 * @var Narrator
+	 */
+	protected $narrator = null;
+
+	/**
+	 * @var array Names of translatable attributes.
+	 */
+	protected $translatable = [];
+
+	/**
+	 * @var array Names of attributes which are not translatable.
+	 */
+	protected $not_translatable = [];
+
+	/**
 	 * DOM_Stringer constructor.
 	 */
 	function __construct() {
